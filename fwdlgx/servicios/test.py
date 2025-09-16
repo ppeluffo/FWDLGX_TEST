@@ -16,12 +16,12 @@ def test_leer_datos_by_tag(dlgid=None, tag=None, start_date=None, end_date=None)
 if __name__ == '__main__':
 
     container = Container()
-    #container.wire()
-    #services = container.user_services()
+    container.wire()
+    services = container.user_services()
 
     # Wireo los modulos donde uso @inject
-    container.wire(modules=["fwdlgx.servicios.userservices","__main__"])
-    services = UserServices()
+    #container.wire(modules=["fwdlgx.servicios.userservices","__main__"])
+    #services = UserServices()
 
     test_leer_datos(dlgid='868191051472973', start_date='2025-09-12', end_date='2025-09-15')
     test_leer_datos_by_tag(dlgid='868191051472973', tag='bt3v3', start_date='2025-09-12', end_date='2025-09-15')
